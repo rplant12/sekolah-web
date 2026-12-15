@@ -50,8 +50,19 @@ class GaleriResource extends Resource
                 ->default(now())
                 ->required(),
             FileUpload::make('foto')
-                ->label('Foto Dokumentasi')
+                ->label('Foto Sampul (tampil di card)')
                 ->image()
+                ->disk('public')
+                ->directory('galeri')
+                ->columnSpanFull(),
+            FileUpload::make('foto_album')
+                ->label('Foto Tambahan (boleh banyak, tampil sebagai slide pop-up)')
+                ->helperText('Pilih beberapa foto sekaligus. Urutan bisa digeser.')
+                ->image()
+                ->multiple()
+                ->reorderable()
+                ->appendFiles()
+                ->maxFiles(30)
                 ->disk('public')
                 ->directory('galeri')
                 ->columnSpanFull(),
@@ -71,6 +82,11 @@ class GaleriResource extends Resource
                     ->limit(40),
                 TextColumn::make('kategori')
                     ->badge(),
+                TextColumn::make('foto_album')
+                    ->label('Jml Foto')
+                    ->state(fn ($record) => count($record->semuaFotoUrl()))
+                    ->badge()
+                    ->color('gray'),
                 TextColumn::make('tanggal')
                     ->date('d M Y')
                     ->sortable(),

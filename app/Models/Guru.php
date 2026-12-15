@@ -12,6 +12,8 @@ class Guru extends Model
         'nama',
         'jabatan',
         'kategori',
+        'bagian',
+        'mapel',
         'foto',
         'urutan',
     ];

@@ -22,6 +22,10 @@ class BeritaForm
                     ->required()
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn ($state, $set) => $set('slug', Str::slug($state))),
+                Select::make('kategori')
+                    ->options(['Kegiatan' => 'Kegiatan', 'Akademik' => 'Akademik', 'Prestasi' => 'Prestasi', 'Pengumuman' => 'Pengumuman'])
+                    ->default('Kegiatan')
+                    ->required(),
                 TextInput::make('slug')
                     ->label('Slug URL')
                     ->required()
@@ -43,8 +47,9 @@ class BeritaForm
                     ->helperText('Mendukung file PNG, JPG, JPEG, WEBP (termasuk hasil screenshot)'),
 
                 TextInput::make('url_sumber')
-                    ->label('URL Sumber (Jika ada)')
-                    ->url(),
+                    ->label('URL Sumber')
+                    ->url()
+                    ->helperText('Untuk video YouTube, tempel tautan youtube.com/watch?v=... atau youtu.be/... lalu pilih Tipe Publikasi = Link. Video akan diputar otomatis di halaman berita dan thumbnail YouTube dipakai bila gambar kosong.'),
                 Select::make('tipe')
                     ->label('Tipe Publikasi')
                     ->options([

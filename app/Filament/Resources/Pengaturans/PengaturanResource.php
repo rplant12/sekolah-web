@@ -126,6 +126,13 @@ class PengaturanResource extends Resource
             TextInput::make('youtube')
                 ->label('Link URL YouTube')
                 ->url(),
+            TextInput::make('tiktok')->label('Link URL TikTok')->url(),
+            TextInput::make('whatsapp')->label('WhatsApp Panitia (format 628xxx)'),
+            TextInput::make('hubinmas')->label('Nomor Hubinmas'),
+            TextInput::make('tahun_berdiri')->label('Tahun Berdiri')->maxLength(4),
+            TextInput::make('akreditasi')->label('Akreditasi (mis. A)')->maxLength(20),
+            TextInput::make('tahun_ppdb')->label('Tahun Ajaran PPDB (mis. 2027/2028)')->maxLength(20),
+            Textarea::make('peta_embed')->label('Kode Embed Google Maps (iframe)')->rows(3),
         ]);
     }
 

@@ -19,7 +19,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // Bagikan variabel Pengaturan ke semua view
         if (Schema::hasTable('pengaturan')) {
-            View::share('pengaturan', Pengaturan::first());
+            $pengaturan = Pengaturan::first();
+            View::share('pengaturan', $pengaturan);
+            View::share('waUrl', $pengaturan?->waUrl());
         }
 
         // Bagikan 3 Berita Terbaru untuk Footer ke semua view otomatis

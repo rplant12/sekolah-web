@@ -1,0 +1,14 @@
+Hapus file/folder berikut dari project (sudah tidak dipakai, Kontak & Siswa Baru dihapus):
+
+app/Http/Controllers/KontakController.php
+app/Models/Pesan.php
+app/Filament/Resources/Pesans            (seluruh folder)
+resources/views/pages/kontak.blade.php
+resources/views/pages/siswa-baru.blade.php
+resources/views/pages/home-lama.blade.php   (opsional, cadangan beranda lama)
+resources/views/pages/bkk-lama.blade.php    (opsional, cadangan BKK lama)
+resources/views/pages/ppdb.blade.php        (opsional, form PPDB lama)
+
+Perintah (jalankan di folder project, PowerShell):
+Remove-Item app\Http\Controllers\KontakController.php, app\Models\Pesan.php, resources\views\pages\kontak.blade.php, resources\views\pages\siswa-baru.blade.php -ErrorAction SilentlyContinue
+Remove-Item app\Filament\Resources\Pesans -Recurse -Force -ErrorAction SilentlyContinue

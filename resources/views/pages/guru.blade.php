@@ -25,7 +25,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 @forelse ($pimpinan as $item)
-                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center hover:shadow-md hover:-translate-y-1 transition duration-200 flex flex-col justify-between">
+                    <div class="bg-white p-6 rounded-2xl border-2 border-slate-300 shadow-sm text-center hover:shadow-md hover:-translate-y-1 transition duration-200 flex flex-col justify-between">
                         <div>
                             <div class="w-32 h-40 mx-auto mb-4 rounded-xl overflow-hidden bg-slate-50 border-2 border-amber-400 shadow-sm">
                                 <img src="{{ $item->foto ? asset('storage/' . $item->foto) : asset('img/default/guru.svg') }}" 
@@ -35,7 +35,7 @@
                             </div>
                             <h3 class="font-bold text-sm text-[#0f1f38] mb-1 leading-snug">{{ $item->nama }}</h3>
                         </div>
-                        <p class="text-xs text-amber-600 font-semibold mt-2 pt-2 border-t border-gray-50">{{ $item->jabatan }}</p>
+                        <p class="text-xs text-amber-600 font-semibold mt-2 pt-2 border-t-2 border-slate-200">{{ $item->jabatan }}</p>
                     </div>
                 @empty
                     <p class="text-xs text-gray-400 italic col-span-full">Belum ada data pimpinan.</p>
@@ -52,9 +52,9 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
                 @forelse ($guruList as $item)
-                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-center hover:shadow-md hover:-translate-y-1 transition duration-200 flex flex-col justify-between">
+                    <div class="bg-white p-5 rounded-2xl border-2 border-slate-300 shadow-sm text-center hover:shadow-md hover:-translate-y-1 transition duration-200 flex flex-col justify-between">
                         <div>
-                            <div class="w-28 h-36 mx-auto mb-3 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm">
+                            <div class="w-28 h-36 mx-auto mb-3 rounded-xl overflow-hidden bg-slate-50 border-2 border-slate-300 shadow-sm">
                                 <img src="{{ $item->foto ? asset('storage/' . $item->foto) : asset('img/default/guru.svg') }}" 
                                      onerror="this.onerror=null;this.src='{{ asset('img/default/guru.svg') }}';"
                                      alt="{{ $item->nama }}" 
@@ -62,7 +62,7 @@
                             </div>
                             <h4 class="font-bold text-xs text-[#0f1f38] mb-1 line-clamp-2 leading-snug">{{ $item->nama }}</h4>
                         </div>
-                        <p class="text-[11px] text-gray-500 line-clamp-1 mt-1 pt-2 border-t border-gray-50">{{ $item->jabatan }}</p>
+                        <p class="text-[11px] text-gray-500 line-clamp-1 mt-1 pt-2 border-t-2 border-slate-200">{{ $item->jabatan }}</p>
                     </div>
                 @empty
                     <p class="text-xs text-gray-400 italic col-span-full">Belum ada data dewan guru.</p>

@@ -42,6 +42,12 @@ class GuruResource extends Resource
             TextInput::make('jabatan')
                 ->label('Jabatan / Mata Pelajaran')
                 ->required(),
+            TextInput::make('mapel')
+                ->label('Mata Pelajaran / Bidang (opsional)'),
+            TextInput::make('bagian')
+                ->label('Bagian pada Struktur Organisasi')
+                ->helperText('Contoh: Wakil Kepala Sekolah, Manajemen & Administrasi, Kepala Program Keahlian, Guru Konseling (BK)')
+                ->datalist(['Wakil Kepala Sekolah', 'Manajemen & Administrasi', 'Kepala Program Keahlian', 'Pembina OSIS', 'Kurikulum', 'Guru Konseling (BK)', 'Staf Tata Usaha', 'Staf Perpustakaan']),
             Select::make('kategori')
                 ->label('Kategori')
                 ->options([

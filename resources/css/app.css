@@ -1,9 +1,36 @@
-@import 'tailwindcss';
+/* Tema SMK INFOKOM: font, warna, dan mode gelap (tanpa perlu build ulang Tailwind). */
+:root { --navy: #0f1f38; --gold: #f5b800; }
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+h1, h2, h3, .font-display { font-family: 'Poppins', 'Inter', system-ui, sans-serif; }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-}
+.nav-link { position: relative; padding: .4rem 0; }
+.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform .2s; }
+.nav-link:hover::after, .nav-link.aktif::after { transform: scaleX(1); }
+
+.kartu { transition: transform .2s ease, box-shadow .2s ease; }
+.kartu:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -12px rgba(15, 31, 56, .25); }
+
+@media print { header, footer, .no-print { display: none !important; } }
+
+/* ---------- MODE GELAP ---------- */
+html[data-theme='dark'] body { background: #0b1220; color: #cbd5e1; }
+html[data-theme='dark'] .bg-white { background-color: #111b2e !important; }
+html[data-theme='dark'] .bg-gray-50 { background-color: #0b1220 !important; }
+html[data-theme='dark'] .bg-slate-50, html[data-theme='dark'] .bg-slate-100 { background-color: #17233b !important; }
+html[data-theme='dark'] .bg-white\/95 { background-color: rgba(17, 27, 46, .92) !important; }
+html[data-theme='dark'] .bg-\[\#0f1f38\] { background-color: #1d4ed8 !important; }
+html[data-theme='dark'] footer.site-footer { background-color: #070d19 !important; }
+html[data-theme='dark'] .text-\[\#0f1f38\], html[data-theme='dark'] .text-slate-900, html[data-theme='dark'] .text-slate-800 { color: #f1f5f9 !important; }
+html[data-theme='dark'] .text-slate-700, html[data-theme='dark'] .text-slate-600, html[data-theme='dark'] .text-gray-700 { color: #cbd5e1 !important; }
+html[data-theme='dark'] .text-gray-600, html[data-theme='dark'] .text-gray-500 { color: #94a3b8 !important; }
+html[data-theme='dark'] .text-gray-400 { color: #7c8aa5 !important; }
+html[data-theme='dark'] .text-\[\#1e3a8a\] { color: #93c5fd !important; }
+html[data-theme='dark'] .border-gray-100, html[data-theme='dark'] .border-gray-200, html[data-theme='dark'] .border-gray-300 { border-color: #26354f !important; }
+html[data-theme='dark'] .divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: #26354f !important; }
+html[data-theme='dark'] input, html[data-theme='dark'] select, html[data-theme='dark'] textarea { background-color: #0b1220 !important; color: #e2e8f0 !important; border-color: #2b3c5a !important; }
+html[data-theme='dark'] .hover\:bg-slate-50:hover, html[data-theme='dark'] .hover\:bg-gray-50:hover { background-color: #1a2740 !important; }
+html[data-theme='dark'] .bg-amber-50, html[data-theme='dark'] .bg-amber-100 { background-color: #3a2f0c !important; }
+html[data-theme='dark'] .bg-emerald-50 { background-color: #0c2f27 !important; }
+html[data-theme='dark'] .bg-red-50 { background-color: #3b1414 !important; }
+html[data-theme='dark'] .shadow-sm, html[data-theme='dark'] .shadow-md, html[data-theme='dark'] .shadow-xl { box-shadow: 0 1px 2px rgba(0, 0, 0, .5) !important; }
