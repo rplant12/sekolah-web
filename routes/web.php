@@ -40,3 +40,14 @@ Route::get('/ppdb', [PpdbController::class, 'index'])->name('ppdb');
 Route::post('/ppdb', [PpdbController::class, 'store'])->middleware('throttle:5,1')->name('ppdb.store');
 Route::get('/ppdb/cek', [PpdbController::class, 'cek'])->middleware('throttle:30,1')->name('ppdb.cek');
 Route::get('/ppdb/bukti', [PpdbController::class, 'bukti'])->middleware('throttle:30,1')->name('ppdb.bukti');
+
+// --- Portal Siswa
+Route::prefix('siswa')->name('siswa.')->controller(\App\Http\Controllers\PortalController::class)->group(function () {
+    Route::view('/login', 'siswa.login')->name('login');
+    Route::post('/login', 'masuk')->middleware('throttle:5,1')->name('masuk');
+    Route::post('/aktivasi', 'aktivasi')->middleware('throttle:5,1')->name('aktivasi');
+    Route::middleware(\App\Http\Middleware\PortalSiswa::class)->group(function () {
+        Route::get('/', 'dashboard')->name('dashboard');
+        Route::post('/keluar', 'keluar')->name('keluar');
+    });
+});

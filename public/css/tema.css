@@ -67,3 +67,6 @@ html:not([data-theme='dark']) .kartu:hover { border-color: #f5b800; }
 :root:root .border-t-amber-400 { border-top-color: #fbbf24 !important; }
 :root:root .border-l-amber-400 { border-left-color: #fbbf24 !important; }
 
+
+/* Perkecil tampilan desktop dan tablet */
+@media (min-width: 768px) { html { font-size: 87.5%; } }

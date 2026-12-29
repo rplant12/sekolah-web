@@ -87,14 +87,28 @@
 
             <div class="flex items-center gap-2">
                 <a href="{{ route('ppdb') }}" class="hidden sm:inline-block bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg shadow-sm transition">PPDB Online</a>
+
+                <!-- Tombol Tema -->
                 <button id="temaToggle" type="button" aria-label="Ganti mode terang/gelap" class="w-9 h-9 rounded-full border border-gray-200 text-slate-600 hover:bg-slate-50 flex items-center justify-center">
                     <i class="fa-solid fa-moon" id="temaIkon"></i>
                 </button>
+
+                <!-- Tombol Bergantian: Back (saat di siswa) ATAU Profil (saat di beranda) -->
+                @if(request()->is('siswa*'))
+                    <a href="{{ route('home') }}" title="Kembali ke Beranda" class="w-9 h-9 rounded-full border border-gray-200 text-slate-600 hover:bg-slate-50 flex items-center justify-center transition" aria-label="Kembali ke Beranda">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </a>
+                @else
+                    <a href="{{ url('/siswa/login') }}" title="Portal Siswa" class="w-9 h-9 rounded-full border border-gray-200 text-slate-600 hover:bg-slate-50 flex items-center justify-center transition" aria-label="Portal Siswa">
+                        <i class="fa-solid fa-user text-sm"></i>
+                    </a>
+                @endif
+
+                <!-- Tombol Hamburger Mobile -->
                 <button onclick="document.getElementById('mobileNav').classList.toggle('hidden')" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
             </div>
-        </div>
 
         <div id="mobileNav" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-4 space-y-2.5 text-sm">
             <a href="{{ route('home') }}" class="block font-semibold text-slate-700">Beranda</a>
@@ -109,6 +123,10 @@
             <a href="{{ route('bk') }}" class="block font-semibold text-slate-700">Bimbingan Konseling</a>
             <a href="{{ route('bkk') }}" class="block font-semibold text-slate-700">BKK</a>
             <a href="{{ route('jepang') }}" class="block font-semibold text-slate-700">Magang Jepang</a>
+            <a href="{{ route('ppdb') }}" class="block text-center bg-amber-400 text-slate-900 font-bold uppercase tracking-wider text-xs py-3 rounded-lg">PPDB Online</a>
+            <a href="{{ url('/siswa/login') }}" class="block text-center border-2 border-amber-400 text-slate-800 font-bold uppercase tracking-wider text-xs py-2.5 rounded-lg">
+                <i class="fa-solid fa-user mr-1.5"></i> Portal Siswa
+            </a>
             <a href="{{ route('ppdb') }}" class="block text-center bg-amber-400 text-slate-900 font-bold uppercase tracking-wider text-xs py-3 rounded-lg">PPDB Online</a>
         </div>
     </header>
@@ -141,7 +159,7 @@
                         if (! $waFooter) {
                             $n = preg_replace('/\D+/', '', (string) ($pengaturan->telepon ?? '0857-8029-0646'));
                             $n = str_starts_with($n, '0') ? '62' . substr($n, 1) : $n;
-                            $waFooter = 'https://wa.me/qr/ENF4YRSRIHI4G1' . $n . '?text=' . rawurlencode('Assalamu\'alaikum, saya ingin bertanya mengenai informasi di ' . $namaSekolah . '.');
+                            $waFooter = 'https://wa.me/' . $n . '?text=' . rawurlencode('Assalamu\'alaikum, saya ingin bertanya mengenai informasi di ' . $namaSekolah . '.');
                         }
                     @endphp
                     <a href="{{ $waFooter }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp sekolah" title="Chat WhatsApp" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition"><i class="fa-brands fa-whatsapp"></i></a>

@@ -1,3 +1,6 @@
+@import "tailwindcss";
+@source "../views";
+@source "../../app";
 /* Tema SMK INFOKOM: font, warna, dan mode gelap (tanpa perlu build ulang Tailwind). */
 :root { --navy: #0f1f38; --gold: #f5b800; }
 

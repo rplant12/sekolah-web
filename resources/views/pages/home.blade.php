@@ -21,15 +21,7 @@
             <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('{{ $heroBg }}')"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-[#0f1f38] via-[#0f1f38]/80 to-transparent"></div>
         @endif
-        <div class="relative max-w-7xl mx-auto px-4 pt-14 pb-28 sm:pt-20 sm:pb-32">
-            <div class="flex flex-wrap gap-2 mb-5">
-                @if (!empty($pengaturan->tahun_ppdb))
-                    <span class="text-[11px] font-semibold bg-white/10 border border-white/20 rounded-full px-3 py-1"><span class="text-amber-400">&bull;</span> PPDB {{ $pengaturan->tahun_ppdb }} dibuka</span>
-                @endif
-                @if (!empty($pengaturan->akreditasi))
-                    <span class="text-[11px] font-semibold bg-white/10 border border-white/20 rounded-full px-3 py-1"><span class="text-amber-400">&#9733;</span> Terakreditasi {{ $pengaturan->akreditasi }}</span>
-                @endif
-            </div>
+        <div class="relative max-w-7xl mx-auto px-4 pt-8 pb-24 sm:pt-10 sm:pb-28">
             <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight max-w-2xl">Membentuk Generasi <span class="text-amber-400">Unggul</span>, Siap Kerja &amp; Berdaya Saing</h1>
             <p class="mt-4 text-sm sm:text-base text-gray-300 max-w-xl">{{ $pengaturan->hero_deskripsi ?? 'Keahlian praktis, sertifikasi kompetensi, dan pengalaman industri sejak hari pertama di bangku sekolah.' }}</p>
             <div class="mt-7 flex flex-wrap gap-3">
