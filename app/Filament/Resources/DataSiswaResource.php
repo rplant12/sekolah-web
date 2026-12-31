@@ -70,10 +70,10 @@ class DataSiswaResource extends Resource
                 TextColumn::make('akun.kode_aktivasi')->label('Kode aktivasi')->placeholder('Sudah aktif'),
             ])
             ->filters([
-                // Dikosongkan agar ikon corong filter hilang
+                // Kosong agar ikon corong tidak muncul
             ])
-            ->headerActions([
-                // Tombol ikon + bulat (membuka pop-up langsung, tanpa 404)
+            ->toolbarActions([
+                // Di sini kuncinya: otomatis jadi satu baris sejajar di samping Search!
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->iconButton()
