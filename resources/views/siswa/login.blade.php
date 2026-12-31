@@ -94,7 +94,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Kode Aktivasi</label>
-                    <input type="text" name="kode_aktivasi" required placeholder="Kode dari Wali Kelas/Admin"
+                    <input type="text" name="kode" required placeholder="Kode dari Wali Kelas/Admin"
                         class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                 </div>
 
